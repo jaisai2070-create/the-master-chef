@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-black: #0A0A0A; /* Premium obsidian background */
+  --color-luxury-charcoal: #121212; /* Warm dark gray background */
+  --color-luxury-gold: #F4B01A;  /* Refined metallic gold */
+  --color-luxury-gold-light: #FFC94D; /* Radiant glowing gold */
+  --color-luxury-gold-dark: #C2850A; /* Antique gold */
+  --color-luxury-green: #06170d; /* Deep forest emerald */
+  --color-luxury-green-light: #123320; /* Mid emerald accent */
+  --color-luxury-green-accent: #A4BE2B; /* Vibrant luxury green */
+  --color-luxury-glass: rgba(10, 10, 10, 0.85);
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Montserrat", "Inter", sans-serif;
+
+  --animate-fade-in-up: fadeInUp 1s ease-out forwards;
+  --animate-fade-in: fadeIn 1.2s ease-out forwards;
+  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+}
+
+@utility glass-panel {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 176, 26, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+@utility glass-panel-light {
+  background: rgba(20, 56, 35, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 176, 26, 0.1);
+}
+
+@utility text-glow-gold {
+  text-shadow: 0 0 12px rgba(244, 176, 26, 0.45);
+}
+
+@utility text-glow-green {
+  text-shadow: 0 0 12px rgba(164, 190, 43, 0.45);
+}
+
+@utility border-gradient-gold {
+  border-image: linear-gradient(to right, #F4B01A, #FFC94D, #C2850A) 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050705;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Custom Scrollbar for Luxury Aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050705;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5A85C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5C473;
+}
+
+/* Background overlays & linear gradients */
+.hero-gradient-overlay {
+  background: linear-gradient(to bottom, rgba(5, 7, 5, 0.3) 0%, rgba(5, 7, 5, 0.8) 70%, #050705 100%);
+}
+
+.mandi-bg-overlay {
+  background: linear-gradient(to right, #050705 0%, rgba(5, 7, 5, 0.85) 40%, rgba(5, 7, 5, 0.4) 100%);
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(197, 168, 92, 0.1) 0%,
+    rgba(197, 168, 92, 0.3) 50%,
+    rgba(197, 168, 92, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
